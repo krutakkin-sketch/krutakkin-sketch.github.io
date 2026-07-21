@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>C Code Debugger By Kru Takkin</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div class="brand">
+            <img class="brand-logo" src="logo.webp" alt="โลโก้ Kru Takkin">
+            <div>
+              <p class="eyebrow">ครูผู้ช่วย Debug ภาษา C</p>
+              <h1>C Code Debugger By Kru Takkin</h1>
+            </div>
+          </div>
+          <div class="score-box" aria-live="polite">
+            <span id="scoreLabel">พร้อมตรวจ</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+        </header>
+
+        <section class="editor-area" aria-label="พื้นที่เขียนโค้ด C">
+          <div class="editor-toolbar">
+            <div class="tabs" role="tablist" aria-label="ตัวอย่างโค้ด">
+              <button class="tab-button active" data-sample="blank" type="button">โค้ดของฉัน</button>
+              <button class="tab-button" data-sample="syntax" type="button">Syntax</button>
+              <button class="tab-button" data-sample="runtime" type="button">Run-time</button>
+              <button class="tab-button" data-sample="logical" type="button">Logical</button>
+            </div>
+            <div class="tool-actions">
+              <button id="formatBtn" class="icon-button" title="จัดย่อหน้าโค้ด" type="button">{} </button>
+              <button id="clearBtn" class="icon-button" title="ล้างโค้ด" type="button">×</button>
+            </div>
+          </div>
+          <div class="editor-wrap">
+            <textarea id="codeInput" spellcheck="false" aria-label="วางหรือพิมพ์โค้ดภาษา C">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10;
+    int b = 0;
+    printf("answer = %d\n", a / b)
+    return 0;
+}</textarea>
+          </div>
+          <div class="run-row">
+            <button id="analyzeBtn" class="primary-button" type="button">ตรวจโค้ด</button>
+            <button id="copyReportBtn" class="secondary-button" type="button">คัดลอกรายงาน</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="teacher-panel" aria-label="ผลการตรวจและคำแนะนำ">
+        <section class="summary-band">
+          <div>
+            <span class="summary-label">ผลตรวจล่าสุด</span>
+            <h2 id="summaryTitle">ยังไม่ได้ตรวจ</h2>
+          </div>
+          <div class="pill-row">
+            <span class="pill syntax">Syntax <b id="syntaxCount">0</b></span>
+            <span class="pill runtime">Run-time <b id="runtimeCount">0</b></span>
+            <span class="pill logical">Logical <b id="logicalCount">0</b></span>
+          </div>
+        </section>
+
+        <section class="guide">
+          <div class="guide-heading">
+            <h2>คำแนะนำจากครู</h2>
+            <span id="issueTotal">0 จุด</span>
+          </div>
+          <div id="results" class="results empty-state">
+            <p>กด “ตรวจโค้ด” เพื่อให้ครูช่วยชี้จุดผิด อธิบายสาเหตุ และแนะนำวิธีแก้ทีละข้อ</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <template id="issueTemplate">
+      <article class="issue-card">
+        <div class="issue-head">
+          <span class="badge"></span>
+          <span class="line"></span>
+        </div>
+        <h3></h3>
+        <p class="explain"></p>
+        <div class="fix-box">
+          <strong>วิธีแก้</strong>
+          <p></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
